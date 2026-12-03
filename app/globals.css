@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-surface: #0d0d0d;
+  --color-surface-2: #151515;
+  --color-panel: #1a1a1a;
+  --color-text: #f5f5f5;
+  --color-muted: #9a9a9a;
+  --color-red: #e10600;
+  --color-red-soft: rgba(225, 6, 0, 0.18);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(225, 6, 0, 0.55);
+  --color-card-from: rgba(26, 26, 26, 0.95);
+  --color-card-to: rgba(13, 13, 13, 0.98);
+  --color-grid-line: rgba(255, 255, 255, 0.035);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html.light {
+  --color-bg: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #efeff3;
+  --color-panel: #ffffff;
+  --color-text: #16161d;
+  --color-muted: #6b6b78;
+  --color-red: #d10600;
+  --color-red-soft: rgba(209, 6, 0, 0.12);
+  --color-border: rgba(22, 22, 29, 0.12);
+  --color-border-strong: rgba(209, 6, 0, 0.45);
+  --color-card-from: rgba(255, 255, 255, 0.98);
+  --color-card-to: rgba(247, 247, 250, 0.98);
+  --color-grid-line: rgba(22, 22, 29, 0.06);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-red-soft);
+  color: var(--color-text);
+}
+
+.grid-bg {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (min-width: 768px) {
+  .grid-bg {
+    background-size: 48px 48px;
+  }
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, var(--color-card-from), var(--color-card-to));
+  min-width: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+html:not(.light) .card {
+  box-shadow: none;
+}
+
+.btn-red {
+  background: var(--color-red);
+  color: white;
+}
+
+.btn-outline {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-outline:hover,
+.btn-red:hover {
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
+}
