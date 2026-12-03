@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Building2,
   Dumbbell,
@@ -65,7 +64,7 @@ export function Projects() {
 
                 <div className="mt-auto flex flex-wrap gap-3 pt-6">
                   {project.demoUrl ? (
-                    <Link
+                    <a
                       href={project.demoUrl}
                       target="_blank"
                       rel="noreferrer"
@@ -77,7 +76,7 @@ export function Projects() {
                     >
                       <ExternalLink className="size-4" strokeWidth={1.75} />
                       {emphasizeDemo ? "Try Live Demo" : "Live Demo"}
-                    </Link>
+                    </a>
                   ) : null}
                   {project.githubUrl ? (
                     <a

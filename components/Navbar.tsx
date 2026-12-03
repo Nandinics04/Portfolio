@@ -7,12 +7,12 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { portfolio } from "@/content/portfolio";
 
 const links = [
-  { href: "#projects", id: "projects", label: "Projects" },
-  { href: "#experience", id: "experience", label: "Experience" },
-  { href: "#skills", id: "skills", label: "Skills" },
-  { href: "#learning", id: "learning", label: "Learning" },
-  { href: "#dsa", id: "dsa", label: "DSA" },
-  { href: "#education", id: "education", label: "Education" },
+  { href: "/#projects", id: "projects", label: "Projects" },
+  { href: "/#experience", id: "experience", label: "Experience" },
+  { href: "/#dsa", id: "dsa", label: "DSA" },
+  { href: "/#skills", id: "skills", label: "Skills" },
+  { href: "/#learning", id: "learning", label: "Learning" },
+  { href: "/#education", id: "education", label: "Education" },
 ];
 
 export function Navbar() {
@@ -37,7 +37,18 @@ export function Navbar() {
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+
+    const handleScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActive("education");
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
@@ -52,11 +63,11 @@ export function Navbar() {
             <Link
               key={link.id}
               href={link.href}
-              className={`text-sm transition-colors ${
-                active === link.id
+              onClick={() => setActive(link.id)}
+              className={`text-sm transition-colors ${active === link.id
                   ? "text-text underline decoration-red decoration-2 underline-offset-8"
                   : "text-muted hover:text-text"
-              }`}
+                }`}
             >
               {link.label}
             </Link>
@@ -94,7 +105,10 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   className="block py-3 text-sm text-muted hover:text-text"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    setActive(link.id);
+                    setOpen(false);
+                  }}
                 >
                   {link.label}
                 </Link>
